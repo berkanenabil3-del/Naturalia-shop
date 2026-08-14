@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "إتمام الطلب" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% trans "إتمام الطلب" %}</h1>
+        <p>{% trans "الرجاء إدخال بيانات التوصيل الخاصة بك." %}</p>
+    </div>
+</section>
+
+<section class="checkout-section">
+    <div class="container checkout-layout">
+        <div class="checkout-form-container">
+            <h2>{% trans "بيانات التوصيل" %}</h2>
+            <form method="post" class="order-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        {{ form.first_name.label_tag }}
+                        {{ form.first_name }}
+                        {{ form.first_name.errors }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.last_name.label_tag }}
+                        {{ form.last_name }}
+                        {{ form.last_name.errors }}
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        {{ form.phone.label_tag }}
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {{ form.email.errors }}
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    {{ form.address.label_tag }}
+                    {{ form.address }}
+                    {{ form.address.errors }}
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        {{ form.city.label_tag }}
+                        {{ form.city }}
+                        {{ form.city.errors }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.postal_code.label_tag }}
+                        {{ form.postal_code }}
+                        {{ form.postal_code.errors }}
+                    </div>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>{% trans "طريقة الدفع" %}</h3>
+                    <div class="cod-box">
+                        🚚 <strong>{% trans "الدفع عند الاستلام" %}</strong>
+                        <p>{% trans "ادفع نقداً لمندوب التوصيل عند استلام طلبك." %}</p>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary submit-btn">{% trans "تأكيد الطلب" %}</button>
+            </form>
+        </div>
+        
+        <div class="order-summary">
+            <h3>{% trans "ملخص الطلب" %}</h3>
+            <ul class="summary-items">
+                {% for item in cart %}
+                <li>
+                    <span>{{ item.quantity }}x {{ item.product.name }}</span>
+                    <span>{{ item.total_price }} {% trans "دج" %}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="summary-total">
+                <span>{% trans "الإجمالي الكلي" %}</span>
+                <span class="price">{{ cart.get_total_price }} {% trans "دج" %}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.checkout-section {
+    padding: 60px 0;
+}
+.checkout-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+.checkout-form-container {
+    flex-grow: 1;
+    background: #fff;
+    padding: 30px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+.checkout-form-container h2 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--color-primary-light);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+.form-row .form-group {
+    flex: 1;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    transition: var(--transition);
+}
+.form-control:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+.payment-method {
+    margin: 30px 0;
+}
+.cod-box {
+    background: rgba(151, 188, 98, 0.1);
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--color-primary);
+    margin-top: 10px;
+}
+.submit-btn {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+}
+.order-summary {
+    width: 350px;
+    flex-shrink: 0;
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: var(--radius-md);
+    border: 1px solid #eee;
+}
+.order-summary h3 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+.summary-items {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.summary-items li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #ddd;
+    color: #555;
+}
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+.summary-total .price {
+    color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        flex-direction: column-reverse;
+    }
+    .order-summary {
+        width: 100%;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+</style>
+{% endblock %}

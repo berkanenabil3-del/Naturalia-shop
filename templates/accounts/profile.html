@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "حسابي" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% trans "حسابي" %}</h1>
+        <p>{% trans "مرحباً بك،" %} {{ request.user.first_name|default:request.user.username }}</p>
+    </div>
+</section>
+
+<section class="profile-section" style="padding: 60px 0;">
+    <div class="container" style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+        
+        <!-- Sidebar / Edit Profile -->
+        <div class="profile-sidebar" style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft); height: fit-content;">
+            <h2>{% trans "تعديل البيانات" %}</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 20px; border-radius: var(--radius-sm); text-align: center;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                {{ user_form.as_p }}
+                {{ profile_form.as_p }}
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">{% trans "حفظ التعديلات" %}</button>
+            </form>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <form action="{% url 'accounts:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn" style="background: #ff4757; color: white; width: 100%;">{% trans "تسجيل الخروج" %}</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order History -->
+        <div class="order-history">
+            <h2>{% trans "طلباتي السابقة" %}</h2>
+            {% if orders %}
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                {% for order in orders %}
+                    <div style="background: white; padding: 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft); border-left: 5px solid var(--color-primary);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>{% trans "طلب رقم #" %} {{ order.id }}</strong>
+                            <span style="color: var(--color-text-light);">{{ order.created|date:"d M Y" }}</span>
+                        </div>
+                        <p>{% trans "الإجمالي:" %} <span style="color: var(--color-primary); font-weight: bold;">{{ order.get_total_cost }} {% trans "دج" %}</span></p>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p style="margin-top: 20px; color: var(--color-text-light);">{% trans "ليس لديك أي طلبات سابقة حتى الآن." %}</p>
+            {% endif %}
+        </div>
+        
+    </div>
+</section>
+
+<style>
+    .profile-sidebar p {
+        margin-bottom: 15px;
+    }
+    .profile-sidebar label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 0.9em;
+    }
+    .form-control {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ddd;
+        border-radius: var(--radius-sm);
+    }
+    @media (max-width: 768px) {
+        .container {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+{% endblock %}

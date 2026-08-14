@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "تم الطلب بنجاح" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="success-section">
+    <div class="container">
+        <div class="success-card">
+            <div class="success-icon">🎉</div>
+            <h1>{% trans "شكراً لك!" %}</h1>
+            <p class="lead-text">{% trans "تم استلام طلبك بنجاح." %}</p>
+            
+            <div class="order-details">
+                <p>{% trans "رقم طلبك هو:" %} <strong>#{{ order.id }}</strong></p>
+                <p>{% trans "سيقوم فريقنا بالتواصل معك قريباً لتأكيد الطلب وترتيب موعد التوصيل." %}</p>
+            </div>
+            
+            <a href="{% url 'products:product_list' %}" class="btn btn-primary">{% trans "العودة للتسوق" %}</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.success-section {
+    padding: 100px 0;
+    text-align: center;
+}
+.success-card {
+    background: #fff;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 50px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+.success-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+.success-card h1 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 2.5rem;
+}
+.lead-text {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+.order-details {
+    background: rgba(151, 188, 98, 0.1);
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 30px;
+    border: 1px dashed var(--color-primary);
+}
+.order-details p {
+    margin-bottom: 10px;
+}
+.order-details p:last-child {
+    margin-bottom: 0;
+}
+.order-details strong {
+    font-size: 1.3rem;
+    color: var(--color-accent);
+}
+</style>
+{% endblock %}

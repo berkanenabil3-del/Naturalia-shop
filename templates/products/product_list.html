@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}{% trans "منتجاتنا" %}{% endif %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% if category %}{{ category.name }}{% else %}{% trans "تسوقي منتجاتنا الطبيعية" %}{% endif %}</h1>
+        <p>
+            {% if category and category.description %}
+                {{ category.description }}
+            {% else %}
+                {% trans "نقدم لك أفضل ما في الطبيعة للعناية بجمالك." %}
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="container products-layout">
+        
+        <!-- Sidebar: Categories -->
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <h3>{% trans "التصنيفات" %}</h3>
+                <ul class="category-list">
+                    <li {% if not category %}class="active"{% endif %}>
+                        <a href="{% url 'products:product_list' %}">{% trans "عرض الكل" %}</a>
+                    </li>
+                    {% for c in categories %}
+                    <li {% if category.slug == c.slug %}class="active"{% endif %}>
+                        <a href="{% url 'products:product_list_by_category' c.slug %}">{{ c.name }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content: Products Grid -->
+        <div class="main-content">
+            <div class="products-grid">
+                {% for product in products %}
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <div class="placeholder-img">🌿</div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <span class="category-badge">{{ product.category.name }}</span>
+                        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+                        <div style="margin: 5px 0; color: #f1c40f; font-size: 0.9rem;">
+                            {% if product.get_average_rating > 0 %}
+                                {{ product.get_average_rating }} ★ ({{ product.reviews.count }})
+                            {% endif %}
+                        </div>
+                        <p class="price">{{ product.price }} {% trans "دج" %}</p>
+                        
+                        <div class="card-actions">
+                            <div style="display: flex; gap: 10px;">
+                                <a href="{{ product.get_absolute_url }}" class="btn btn-outline" style="flex: 1;">{% trans "التفاصيل" %}</a>
+                                <a href="{% url 'wishlist:add_to_wishlist' product.id %}" class="btn" style="background: #f1f2f6; color: #ff4757; border: 1px solid #ddd;" title="{% trans 'أضف لقائمة الأمنيات' %}">❤️</a>
+                            </div>
+                            {% if product.stock > 0 %}
+                                <form action="{% url 'cart:cart_add' product.id %}" method="post" style="width: 100%;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">{% trans "أضف للسلة 🛒" %}</button>
+                                </form>
+                            {% else %}
+                                <button class="btn btn-disabled" disabled>{% trans "نفذت الكمية" %}</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <p>{% trans "لا توجد منتجات متاحة في هذا التصنيف حالياً." %}</p>
+                    <a href="{% url 'products:product_list' %}" class="btn btn-primary">{% trans "العودة للتسوق" %}</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+/* Page Header */
+.page-header {
+    background-color: rgba(151, 188, 98, 0.1);
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(151, 188, 98, 0.2);
+}
+
+/* Layout */
+.products-section {
+    padding: 60px 0;
+}
+.products-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+}
+.sidebar-widget {
+    background: #fff;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+.sidebar-widget h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--color-primary-light);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+.category-list {
+    list-style: none;
+    padding: 0;
+}
+.category-list li {
+    margin-bottom: 10px;
+}
+.category-list li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    text-decoration: none;
+    background: #f9f9f9;
+}
+.category-list li a:hover {
+    background: rgba(151, 188, 98, 0.1);
+    color: var(--color-primary);
+}
+.category-list li.active a {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* Product Card */
+.product-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.product-image {
+    height: 250px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+.placeholder-img {
+    font-size: 4rem;
+}
+.product-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.category-badge {
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: inline-block;
+    background: rgba(151, 188, 98, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+.product-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.price {
+    font-weight: bold;
+    color: var(--color-accent);
+    font-size: 1.3rem;
+    margin-bottom: auto; /* Pushes buttons to bottom */
+    padding-bottom: 20px;
+}
+
+/* Card Actions */
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.card-actions .btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.btn-outline:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+.btn-disabled {
+    background: #ccc;
+    color: #fff;
+    cursor: not-allowed;
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .products-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

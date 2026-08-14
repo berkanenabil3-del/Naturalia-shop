@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}" dir="{% if request.LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NATURALIA | متجر الطبيعة{% endblock %}</title>
+    {% load static i18n %}
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="{% url 'core:home' %}" class="logo">
+                <img src="{% static 'img/logo.png' %}" alt="Logo">
+                <span>NATURALIA</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a></li>
+                <li><a href="{% url 'products:product_list' %}">{% trans "المنتجات" %}</a></li>
+                <li><a href="{% url 'core:about' %}">{% trans "من نحن" %}</a></li>
+                <li><a href="{% url 'core:contact' %}">{% trans "اتصل بنا" %}</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Search Bar -->
+                <form action="{% url 'products:product_list' %}" method="get" class="search-form">
+                    <input type="text" name="q" placeholder="{% trans 'البحث...' %}" value="{{ request.GET.q|default:'' }}">
+                    <button type="submit" class="icon-btn" aria-label="Search">🔍</button>
+                </form>
+                
+                <a href="{% url 'wishlist:wishlist_detail' %}" class="icon-btn" title="{% trans 'قائمة الأمنيات' %}">❤️ <span class="badge">{{ wishlist|length }}</span></a>
+                <a href="{% url 'cart:cart_detail' %}" class="icon-btn">🛒 <span class="badge">{{ cart|length }}</span></a>
+                
+                {% if request.user.is_authenticated %}
+                    {% if request.user.is_superuser %}
+                        <a href="{% url 'core:dashboard' %}" class="icon-btn" title="{% trans 'لوحة القيادة' %}">📊</a>
+                    {% endif %}
+                    <a href="{% url 'accounts:profile' %}" class="icon-btn" title="{% trans 'حسابي' %}">👤</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="icon-btn" title="{% trans 'تسجيل الدخول' %}">👤</a>
+                {% endif %}
+
+                <!-- Language Switcher -->
+                <form action="{% url 'set_language' %}" method="post" class="lang-form">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ redirect_to }}">
+                    <select name="language" onchange="this.form.submit()">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% get_language_info_list for LANGUAGES as languages %}
+                        {% for language in languages %}
+                            <option value="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>
+                                {{ language.name_local }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="background-color: var(--color-primary); color: white; padding: 60px 0 20px; margin-top: 50px;">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+            
+            <!-- Brand Column -->
+            <div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 20px;">🌿 NATURALIA</h3>
+                <p style="opacity: 0.8; line-height: 1.8; margin-bottom: 20px;">{% trans "اكتشف الجمال المستوحى من الطبيعة. منتجاتنا العضوية 100% تعتني ببشرتك وشعرك بأمان وفعالية، لأن الجمال الحقيقي ينبع من الطبيعة." %}</p>
+                <!-- Social Icons -->
+                <div style="display: flex; gap: 15px;">
+                    <a href="#" style="color: white; font-size: 1.5rem; text-decoration: none; opacity: 0.8; transition: var(--transition);">📱</a>
+                    <a href="#" style="color: white; font-size: 1.5rem; text-decoration: none; opacity: 0.8; transition: var(--transition);">📷</a>
+                    <a href="#" style="color: white; font-size: 1.5rem; text-decoration: none; opacity: 0.8; transition: var(--transition);">🐦</a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 20px; color: var(--color-secondary);">{% trans "روابط سريعة" %}</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><a href="{% url 'core:home' %}" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "الرئيسية" %}</a></li>
+                    <li style="margin-bottom: 10px;"><a href="{% url 'products:product_list' %}" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "المنتجات" %}</a></li>
+                    <li style="margin-bottom: 10px;"><a href="{% url 'core:about' %}" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "من نحن" %}</a></li>
+                    <li style="margin-bottom: 10px;"><a href="{% url 'core:contact' %}" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "اتصل بنا" %}</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 20px; color: var(--color-secondary);">{% trans "خدمة الزبائن" %}</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "الشروط والأحكام" %}</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "سياسة الخصوصية" %}</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: white; text-decoration: none; opacity: 0.8; transition: var(--transition);">{% trans "سياسة الاسترجاع" %}</a></li>
+                </ul>
+            </div>
+            
+            <!-- Payment Methods -->
+            <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 20px; color: var(--color-secondary);">{% trans "الدفع الآمن" %}</h3>
+                <p style="opacity: 0.8; margin-bottom: 15px;">{% trans "نحن ندعم الدفع عند الاستلام لضمان راحتك وأمانك." %}</p>
+                <div style="font-size: 2.5rem; display: flex; gap: 10px;">
+                    💵 🚚
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; opacity: 0.7; font-size: 0.9rem;">
+            <p>&copy; 2026 NATURALIA. {% trans "جميع الحقوق محفوظة." %}</p>
+        </div>
+    </footer>
+</body>
+</html>

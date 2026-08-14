@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "من نحن" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header" style="background: linear-gradient(135deg, rgba(44, 95, 45, 0.9), rgba(151, 188, 98, 0.9)), url('https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; padding: 100px 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">{% trans "قصتنا" %}</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">{% trans "اكتشف الجمال المستوحى من الطبيعة" %}</p>
+    </div>
+</section>
+
+<section class="about-section" style="padding: 80px 0;">
+    <div class="container" style="display: flex; flex-direction: column; gap: 60px;">
+        
+        <!-- Story Block 1 -->
+        <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="color: var(--color-primary); margin-bottom: 20px; font-size: 2.5rem;">{% trans "بداية طبيعية" %}</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text); margin-bottom: 20px;">
+                    {% trans "بدأت قصة NATURALIA من شغف عميق بالطبيعة وإيمان راسخ بأن الجمال الحقيقي ينبع من الأرض. لاحظنا أن الأسواق مليئة بالمنتجات المليئة بالمواد الكيميائية القاسية، فقررنا أن نصنع التغيير." %}
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text);">
+                    {% trans "انطلقنا في رحلة للبحث عن أنقى المكونات الطبيعية، من زيوت عطرية مستخلصة بعناية إلى أعشاب طبية تم حصادها يدوياً. هدفنا كان بسيطاً: توفير منتجات للعناية بالبشرة والشعر تكون آمنة، فعالة، وصديقة للبيئة." %}
+                </p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Natural Ingredients" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover);">
+            </div>
+        </div>
+
+        <!-- Mission & Values -->
+        <div style="background: var(--color-secondary); padding: 60px 40px; border-radius: var(--radius-lg); text-align: center;">
+            <h2 style="color: var(--color-primary); margin-bottom: 40px; font-size: 2.5rem;">{% trans "قيمنا والتزامنا" %}</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                
+                <div style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🌿</div>
+                    <h3 style="margin-bottom: 15px;">{% trans "مكونات طبيعية 100%" %}</h3>
+                    <p style="color: var(--color-text-light);">{% trans "نحن نستخدم فقط المكونات النقية المستخرجة من الطبيعة، خالية من البارابين، الكبريتات، وأي مواد كيميائية ضارة." %}</p>
+                </div>
+                
+                <div style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🐰</div>
+                    <h3 style="margin-bottom: 15px;">{% trans "لم تُجرب على الحيوانات" %}</h3>
+                    <p style="color: var(--color-text-light);">{% trans "نحن فخورون بأن جميع منتجاتنا نباتية ولم يتم اختبارها قط على الحيوانات. نحن نحترم جميع أشكال الحياة." %}</p>
+                </div>
+
+                <div style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">♻️</div>
+                    <h3 style="margin-bottom: 15px;">{% trans "صديقة للبيئة" %}</h3>
+                    <p style="color: var(--color-text-light);">{% trans "نلتزم باستخدام عبوات قابلة لإعادة التدوير وتقليل البصمة الكربونية في جميع مراحل الإنتاج." %}</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Story Block 2 -->
+        <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; flex-direction: row-reverse;">
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="color: var(--color-primary); margin-bottom: 20px; font-size: 2.5rem;">{% trans "الجودة هي الأهم" %}</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text); margin-bottom: 20px;">
+                    {% trans "في NATURALIA، لا نساوم أبداً على الجودة. كل دفعة من منتجاتنا تُصنع بحب وعناية فائقة لضمان حصولك على أفضل النتائج. نؤمن بأن العناية بالنفس لا يجب أن تكون رفاهية، بل هي ضرورة يجب أن تكون في متناول الجميع." %}
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text);">
+                    {% trans "انضم إلينا في رحلة اكتشاف الجمال الطبيعي، ودع منتجاتنا تعتني بك تماماً كما تعتني الطبيعة بنباتاتها." %}
+                </p>
+                <div style="margin-top: 30px;">
+                    <a href="{% url 'products:product_list' %}" class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;">{% trans "تصفح منتجاتنا" %}</a>
+                </div>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Natural Skincare" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover);">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

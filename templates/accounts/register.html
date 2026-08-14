@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "إنشاء حساب" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% trans "إنشاء حساب جديد" %}</h1>
+    </div>
+</section>
+
+<section class="contact-section" style="padding: 60px 0;">
+    <div class="container" style="max-width: 600px;">
+        <div class="contact-form-container" style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+            <form method="post">
+                {% csrf_token %}
+                {{ user_form.as_p }}
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">{% trans "تسجيل" %}</button>
+            </form>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{% url 'accounts:login' %}" style="color: var(--color-primary); text-decoration: underline;">{% trans "لديك حساب بالفعل؟ تسجيل الدخول" %}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .contact-form-container p {
+        margin-bottom: 15px;
+    }
+    .contact-form-container label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: var(--radius-sm);
+    }
+    .errorlist {
+        color: red;
+        font-size: 0.9em;
+        margin-bottom: 10px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,494 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: you@example.com\n"
+"POT-Creation-Date: 2023-01-01 12:00+0000\n"
+"PO-Revision-Date: 2023-01-01 12:00+0000\n"
+"Last-Translator: you <you@example.com>\n"
+"Language-Team: en <yourteam@example.com>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "سلة المشتريات"
+msgstr "Shopping Cart"
+
+msgid "راجع المنتجات التي قمت باختيارها."
+msgstr "Review the products you have selected."
+
+msgid "المنتج"
+msgstr "Product"
+
+msgid "الكمية"
+msgstr "Quantity"
+
+msgid "السعر"
+msgstr "Price"
+
+msgid "الإجمالي"
+msgstr "Total"
+
+msgid "تحديث"
+msgstr "Update"
+
+msgid "ملخص الطلب"
+msgstr "Order Summary"
+
+msgid "الإجمالي الكلي"
+msgstr "Grand Total"
+
+msgid "متابعة الدفع"
+msgstr "Proceed to Checkout"
+
+msgid "مواصلة التسوق"
+msgstr "Continue Shopping"
+
+msgid "سلة المشتريات فارغة"
+msgstr "Your cart is empty"
+
+msgid "لم تقم بإضافة أي منتجات إلى سلتك بعد."
+msgstr "You haven't added any products to your cart yet."
+
+msgid "تسوق الآن"
+msgstr "Shop Now"
+
+msgid "تسوقي الآن"
+msgstr "Shop Now"
+
+msgid "الرئيسية"
+msgstr "Home"
+
+msgid "المنتجات"
+msgstr "Products"
+
+msgid "متجر الطبيعة"
+msgstr "Nature Store"
+
+msgid "منتجاتنا"
+msgstr "Our Products"
+
+msgid "تسوقي منتجاتنا الطبيعية"
+msgstr "Shop our natural products"
+
+msgid "نقدم لك أفضل ما في الطبيعة للعناية بجمالك."
+msgstr "We offer you the best of nature for your beauty care."
+
+msgid "التصنيفات"
+msgstr "Categories"
+
+msgid "عرض الكل"
+msgstr "View All"
+
+msgid "التفاصيل"
+msgstr "Details"
+
+msgid "أضف للسلة 🛒"
+msgstr "Add to Cart 🛒"
+
+msgid "نفذت الكمية"
+msgstr "Out of Stock"
+
+msgid "الوصف"
+msgstr "Description"
+
+msgid "متوفر في المخزون"
+msgstr "In Stock"
+
+msgid "غير متوفر حالياً"
+msgstr "Out of Stock"
+
+msgid "أضف إلى السلة"
+msgstr "Add to Cart"
+
+msgid "اكتشفي سر الجمال الطبيعي"
+msgstr "Discover the secret of natural beauty"
+
+msgid ""
+"زيوت طبيعية، ومستحضرات تجميل خالية من المواد الكيميائية لبشرة وشعر أكثر صحة "
+"وجمالاً."
+msgstr ""
+"Natural oils and chemical-free cosmetics for healthier and more beautiful "
+"skin and hair."
+
+msgid "طبيعي 100%"
+msgstr "100% Natural"
+
+msgid "جميع منتجاتنا مستخلصة من الطبيعة الخالصة."
+msgstr "All our products are extracted from pure nature."
+
+msgid "جودة عالية"
+msgstr "High Quality"
+
+msgid "نضمن لكِ أفضل المنتجات بأعلى معايير الجودة."
+msgstr ""
+"We guarantee you the best products with the highest quality standards."
+
+msgid "توصيل سريع"
+msgstr "Fast Delivery"
+
+msgid "شحن سريع وآمن إلى باب منزلك."
+msgstr "Fast and secure shipping to your door."
+
+msgid "إتمام الطلب"
+msgstr "Checkout"
+
+msgid "الرجاء إدخال بيانات التوصيل الخاصة بك."
+msgstr "Please enter your delivery details."
+
+msgid "بيانات التوصيل"
+msgstr "Delivery Details"
+
+msgid "طريقة الدفع"
+msgstr "Payment Method"
+
+msgid "الدفع عند الاستلام"
+msgstr "Cash on Delivery"
+
+msgid "ادفع نقداً لمندوب التوصيل عند استلام طلبك."
+msgstr "Pay in cash to the delivery agent upon receiving your order."
+
+msgid "تأكيد الطلب"
+msgstr "Confirm Order"
+
+msgid "تم الطلب بنجاح"
+msgstr "Order Successful"
+
+msgid "شكراً لك!"
+msgstr "Thank you!"
+
+msgid "تم استلام طلبك بنجاح."
+msgstr "Your order has been successfully received."
+
+msgid "رقم طلبك هو:"
+msgstr "Your order number is:"
+
+msgid "سيقوم فريقنا بالتواصل معك قريباً لتأكيد الطلب وترتيب موعد التوصيل."
+msgstr ""
+"Our team will contact you shortly to confirm the order and arrange delivery."
+
+msgid "العودة للتسوق"
+msgstr "Return to Shopping"
+
+msgid "الاسم الأول"
+msgstr "First Name"
+
+msgid "اسم العائلة"
+msgstr "Last Name"
+
+msgid "رقم الهاتف"
+msgstr "Phone Number"
+
+msgid "البريد الإلكتروني"
+msgstr "Email"
+
+msgid "العنوان"
+msgstr "Address"
+
+msgid "الرمز البريدي"
+msgstr "Postal Code"
+
+msgid "المدينة"
+msgstr "City"
+
+msgid "دج"
+msgstr "DA"
+
+msgid "روابط سريعة"
+msgstr "Quick Links"
+
+msgid "الشروط والأحكام"
+msgstr "Terms and Conditions"
+
+msgid "سياسة الخصوصية"
+msgstr "Privacy Policy"
+
+msgid "جميع الحقوق محفوظة."
+msgstr "All rights reserved."
+
+msgid "البحث..."
+msgstr "Search..."
+
+msgid "اتصل بنا"
+msgstr "Contact Us"
+
+msgid "نحن هنا للإجابة على جميع استفساراتك"
+msgstr "We are here to answer all your inquiries"
+
+msgid "معلومات التواصل"
+msgstr "Contact Information"
+
+msgid "الاسم"
+msgstr "Name"
+
+msgid "الموضوع"
+msgstr "Subject"
+
+msgid "الرسالة"
+msgstr "Message"
+
+msgid "إرسال"
+msgstr "Send"
+
+msgid ""
+"يمكنك التواصل معنا عبر الوسائل التالية أو من خلال النموذج المجاور. سنقوم "
+"بالرد عليك في أقرب وقت ممكن."
+msgstr ""
+"You can contact us via the following methods or through the adjacent form. "
+"We will respond to you as soon as possible."
+
+msgid "أرسل رسالة"
+msgstr "Send a Message"
+
+msgid "إنشاء حساب"
+msgstr "Create Account"
+
+msgid "إنشاء حساب جديد"
+msgstr "Create a New Account"
+
+msgid "تسجيل"
+msgstr "Register"
+
+msgid "لديك حساب بالفعل؟ تسجيل الدخول"
+msgstr "Already have an account? Login"
+
+msgid "تسجيل الدخول"
+msgstr "Login"
+
+msgid "اسم المستخدم"
+msgstr "Username"
+
+msgid "كلمة المرور"
+msgstr "Password"
+
+msgid "تأكيد كلمة المرور"
+msgstr "Confirm Password"
+
+msgid "ليس لديك حساب؟ إنشاء حساب جديد"
+msgstr "Don't have an account? Create a new account"
+
+msgid "حسابي"
+msgstr "My Account"
+
+msgid "مرحباً بك،"
+msgstr "Welcome,"
+
+msgid "تعديل البيانات"
+msgstr "Edit Profile"
+
+msgid "حفظ التعديلات"
+msgstr "Save Changes"
+
+msgid "تسجيل الخروج"
+msgstr "Logout"
+
+msgid "طلباتي السابقة"
+msgstr "My Orders"
+
+msgid "طلب رقم #"
+msgstr "Order #"
+
+msgid "الإجمالي:"
+msgstr "Total:"
+
+msgid "ليس لديك أي طلبات سابقة حتى الآن."
+msgstr "You don't have any previous orders yet."
+
+msgid "من نحن"
+msgstr "About Us"
+
+msgid "قصتنا"
+msgstr "Our Story"
+
+msgid "اكتشف الجمال المستوحى من الطبيعة"
+msgstr "Discover beauty inspired by nature"
+
+msgid "بداية طبيعية"
+msgstr "A Natural Beginning"
+
+msgid ""
+"بدأت قصة NATURALIA من شغف عميق بالطبيعة وإيمان راسخ بأن الجمال الحقيقي ينبع "
+"من الأرض. لاحظنا أن الأسواق مليئة بالمنتجات المليئة بالمواد الكيميائية "
+"القاسية، فقررنا أن نصنع التغيير."
+msgstr ""
+"The story of NATURALIA began with a deep passion for nature and a firm "
+"belief that true beauty comes from the earth. Noticing that markets were "
+"flooded with products full of harsh chemicals, we decided to make a "
+"difference."
+
+msgid ""
+"انطلقنا في رحلة للبحث عن أنقى المكونات الطبيعية، من زيوت عطرية مستخلصة "
+"بعناية إلى أعشاب طبية تم حصادها يدوياً. هدفنا كان بسيطاً: توفير منتجات "
+"للعناية بالبشرة والشعر تكون آمنة، فعالة، وصديقة للبيئة."
+msgstr ""
+"We embarked on a journey to search for the purest natural ingredients, from "
+"carefully extracted essential oils to hand-harvested medicinal herbs. Our "
+"goal was simple: to provide safe, effective, and eco-friendly skin and hair "
+"care products."
+
+msgid "قيمنا والتزامنا"
+msgstr "Our Values & Commitment"
+
+msgid "مكونات طبيعية 100%"
+msgstr "100% Natural Ingredients"
+
+msgid ""
+"نحن نستخدم فقط المكونات النقية المستخرجة من الطبيعة، خالية من البارابين، "
+"الكبريتات، وأي مواد كيميائية ضارة."
+msgstr ""
+"We only use pure ingredients extracted from nature, free of parabens, "
+"sulfates, and any harmful chemicals."
+
+msgid "لم تُجرب على الحيوانات"
+msgstr "Cruelty-Free"
+
+msgid ""
+"نحن فخورون بأن جميع منتجاتنا نباتية ولم يتم اختبارها قط على الحيوانات. نحن "
+"نحترم جميع أشكال الحياة."
+msgstr ""
+"We are proud that all our products are vegan and have never been tested on "
+"animals. We respect all forms of life."
+
+msgid "صديقة للبيئة"
+msgstr "Eco-Friendly"
+
+msgid ""
+"نلتزم باستخدام عبوات قابلة لإعادة التدوير وتقليل البصمة الكربونية في جميع "
+"مراحل الإنتاج."
+msgstr ""
+"We are committed to using recyclable packaging and reducing our carbon "
+"footprint at all stages of production."
+
+msgid "الجودة هي الأهم"
+msgstr "Quality Above All"
+
+msgid ""
+"في NATURALIA، لا نساوم أبداً على الجودة. كل دفعة من منتجاتنا تُصنع بحب "
+"وعناية فائقة لضمان حصولك على أفضل النتائج. نؤمن بأن العناية بالنفس لا يجب أن"
+" تكون رفاهية، بل هي ضرورة يجب أن تكون في متناول الجميع."
+msgstr ""
+"At NATURALIA, we never compromise on quality. Every batch of our products is"
+" made with love and the utmost care to ensure you get the best results. We "
+"believe that self-care should not be a luxury, but a necessity accessible to"
+" everyone."
+
+msgid ""
+"انضم إلينا في رحلة اكتشاف الجمال الطبيعي، ودع منتجاتنا تعتني بك تماماً كما "
+"تعتني الطبيعة بنباتاتها."
+msgstr ""
+"Join us on a journey to discover natural beauty, and let our products take "
+"care of you, just as nature takes care of its plants."
+
+msgid "تصفح منتجاتنا"
+msgstr "Browse Our Products"
+
+msgid "لوحة القيادة"
+msgstr "Dashboard"
+
+msgid "لوحة تحكم المبيعات"
+msgstr "Sales Dashboard"
+
+msgid "مرحباً بك أيها المدير. إليك نظرة عامة على أداء متجرك."
+msgstr "Welcome Admin. Here is an overview of your store's performance."
+
+msgid "إجمالي الطلبات"
+msgstr "Total Orders"
+
+msgid "إجمالي الأرباح"
+msgstr "Total Revenue"
+
+msgid "المبيعات في آخر 7 أيام"
+msgstr "Sales in Last 7 Days"
+
+msgid "أحدث الطلبات"
+msgstr "Recent Orders"
+
+msgid "الزبون"
+msgstr "Customer"
+
+msgid "التاريخ"
+msgstr "Date"
+
+msgid "المبلغ"
+msgstr "Amount"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "مدفوع"
+msgstr "Paid"
+
+msgid "قيد الانتظار"
+msgstr "Pending"
+
+msgid "لا توجد طلبات بعد."
+msgstr "No orders yet."
+
+msgid "الأرباح (دج)"
+msgstr "Revenue (DA)"
+
+msgid ""
+"اكتشف الجمال المستوحى من الطبيعة. منتجاتنا العضوية 100% تعتني ببشرتك وشعرك "
+"بأمان وفعالية، لأن الجمال الحقيقي ينبع من الطبيعة."
+msgstr ""
+"Discover beauty inspired by nature. Our 100% organic products take care of "
+"your skin and hair safely and effectively, because true beauty comes from "
+"nature."
+
+msgid "خدمة الزبائن"
+msgstr "Customer Service"
+
+msgid "سياسة الاسترجاع"
+msgstr "Return Policy"
+
+msgid "الدفع الآمن"
+msgstr "Secure Payment"
+
+msgid "نحن ندعم الدفع عند الاستلام لضمان راحتك وأمانك."
+msgstr "We support cash on delivery to ensure your comfort and security."
+
+msgid "قائمة الأمنيات"
+msgstr "Wishlist"
+
+msgid "تمت إضافة المنتج إلى قائمة الأمنيات."
+msgstr "Product added to wishlist."
+
+msgid "تمت إزالة المنتج من قائمة الأمنيات."
+msgstr "Product removed from wishlist."
+
+msgid "قائمة الأمنيات الخاصة بك فارغة."
+msgstr "Your wishlist is empty."
+
+msgid "أضف لقائمة الأمنيات"
+msgstr "Add to Wishlist"
+
+msgid "حذف من القائمة"
+msgstr "Remove from Wishlist"
+
+msgid "تقييمات الزبائن"
+msgstr "Customer Reviews"
+
+msgid "لا توجد تقييمات لهذا المنتج بعد. كن أول من يقيم!"
+msgstr "No reviews for this product yet. Be the first to review!"
+
+msgid "أضف تقييمك"
+msgstr "Add your review"
+
+msgid "التقييم"
+msgstr "Rating"
+
+msgid "التعليق"
+msgstr "Comment"
+
+msgid "إرسال التقييم"
+msgstr "Submit Review"
+
+msgid "تمت إضافة تقييمك بنجاح!"
+msgstr "Your review has been successfully added!"
+
+msgid "لا يوجد تقييم بعد"
+msgstr "No rating yet"
+
+msgid "طبيعي 100 بالمئة"
+msgstr "100% Natural"

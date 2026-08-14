@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "لوحة القيادة" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header" style="background: var(--color-primary); color: white; padding: 40px 0;">
+    <div class="container">
+        <h1 style="font-size: 2.5rem;">📊 {% trans "لوحة تحكم المبيعات" %}</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9;">{% trans "مرحباً بك أيها المدير. إليك نظرة عامة على أداء متجرك." %}</p>
+    </div>
+</section>
+
+<section class="dashboard-section" style="padding: 60px 0; background: #f4f7f6;">
+    <div class="container">
+        
+        <!-- Summary Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px;">
+            <div style="background: white; padding: 30px; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border-bottom: 5px solid var(--color-primary);">
+                <div style="font-size: 3rem; margin-bottom: 10px;">📦</div>
+                <h3 style="color: var(--color-text-light); font-size: 1.2rem;">{% trans "إجمالي الطلبات" %}</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; color: var(--color-text);">{{ total_orders }}</div>
+            </div>
+            
+            <div style="background: white; padding: 30px; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border-bottom: 5px solid #2ecc71;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">💰</div>
+                <h3 style="color: var(--color-text-light); font-size: 1.2rem;">{% trans "إجمالي الأرباح" %}</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; color: #2ecc71;">{{ total_revenue }} {% trans "دج" %}</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div style="background: white; padding: 40px; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 50px;">
+            <h2 style="margin-bottom: 30px; color: var(--color-primary);">📈 {% trans "المبيعات في آخر 7 أيام" %}</h2>
+            <canvas id="salesChart" height="100"></canvas>
+        </div>
+
+        <!-- Recent Orders -->
+        <div style="background: white; padding: 40px; border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 30px; color: var(--color-primary);">🛒 {% trans "أحدث الطلبات" %}</h2>
+            {% if recent_orders %}
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--color-secondary); text-align: right;">
+                                <th style="padding: 15px;">{% trans "رقم الطلب" %}</th>
+                                <th style="padding: 15px;">{% trans "الزبون" %}</th>
+                                <th style="padding: 15px;">{% trans "التاريخ" %}</th>
+                                <th style="padding: 15px;">{% trans "المبلغ" %}</th>
+                                <th style="padding: 15px;">{% trans "الحالة" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 15px; font-weight: bold;">#{{ order.id }}</td>
+                                <td style="padding: 15px;">{{ order.first_name }} {{ order.last_name }}</td>
+                                <td style="padding: 15px;">{{ order.created|date:"d M Y" }}</td>
+                                <td style="padding: 15px; color: var(--color-primary); font-weight: bold;">{{ order.get_total_cost }} {% trans "دج" %}</td>
+                                <td style="padding: 15px;">
+                                    {% if order.paid %}
+                                        <span style="background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">{% trans "مدفوع" %}</span>
+                                    {% else %}
+                                        <span style="background: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">{% trans "قيد الانتظار" %}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p style="color: var(--color-text-light);">{% trans "لا توجد طلبات بعد." %}</p>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        
+        // Data passed from Django View
+        const labels = JSON.parse('{{ chart_dates|safe }}');
+        const data = JSON.parse('{{ chart_revenues|safe }}');
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '{% trans "الأرباح (دج)" %}',
+                    data: data,
+                    borderColor: '#2c5f2d', // Primary color
+                    backgroundColor: 'rgba(44, 95, 45, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#97bc62',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

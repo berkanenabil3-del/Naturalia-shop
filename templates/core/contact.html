@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "اتصل بنا" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{% trans "اتصل بنا" %}</h1>
+        <p>{% trans "نحن هنا للإجابة على جميع استفساراتك" %}</p>
+    </div>
+</section>
+
+<section class="contact-section" style="padding: 60px 0;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+        
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <h2>{% trans "معلومات التواصل" %}</h2>
+            <p style="color: var(--color-text-light); margin-bottom: 30px;">
+                {% trans "يمكنك التواصل معنا عبر الوسائل التالية أو من خلال النموذج المجاور. سنقوم بالرد عليك في أقرب وقت ممكن." %}
+            </p>
+            
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--color-primary);">📍 {% trans "العنوان" %}</h4>
+                <p>123 شارع الطبيعة، مدينة الجمال، الجزائر</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--color-primary);">📞 {% trans "رقم الهاتف" %}</h4>
+                <p dir="ltr">+213 555 123 456</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--color-primary);">✉️ {% trans "البريد الإلكتروني" %}</h4>
+                <p>contact@naturalia.dz</p>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-container" style="background: white; padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-soft);">
+            <h2>{% trans "أرسل رسالة" %}</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background-color: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; border-radius: var(--radius-sm); text-align: center;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" action="{% url 'core:contact' %}">
+                {% csrf_token %}
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">{% trans "الاسم" %}</label>
+                    {{ form.name }}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">{% trans "البريد الإلكتروني" %}</label>
+                    {{ form.email }}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">{% trans "الموضوع" %}</label>
+                    {{ form.subject }}
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">{% trans "الرسالة" %}</label>
+                    {{ form.message }}
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">{% trans "إرسال" %}</button>
+            </form>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Additional Form Styles -->
+<style>
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: var(--radius-sm);
+        font-family: inherit;
+        background-color: #f9f9f9;
+        transition: var(--transition);
+    }
+    .form-control:focus {
+        border-color: var(--color-primary);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(44, 95, 45, 0.2);
+        background-color: white;
+    }
+</style>
+{% endblock %}

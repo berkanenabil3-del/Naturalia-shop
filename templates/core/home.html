@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+        <h1>{% trans "اكتشفي سر الجمال الطبيعي" %}</h1>
+        <p>{% trans "زيوت طبيعية، ومستحضرات تجميل خالية من المواد الكيميائية لبشرة وشعر أكثر صحة وجمالاً." %}</p>
+        <a href="#" class="btn btn-primary">{% trans "تسوقي الآن" %}</a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>{% trans "طبيعي 100 بالمئة" %}</h3>
+            <p>{% trans "جميع منتجاتنا مستخلصة من الطبيعة الخالصة." %}</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>{% trans "جودة عالية" %}</h3>
+            <p>{% trans "نضمن لكِ أفضل المنتجات بأعلى معايير الجودة." %}</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>{% trans "توصيل سريع" %}</h3>
+            <p>{% trans "شحن سريع وآمن إلى باب منزلك." %}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

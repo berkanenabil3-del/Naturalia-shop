@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% trans "قائمة الأمنيات" %} | NATURALIA
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>❤️ {% trans "قائمة الأمنيات" %}</h1>
+    </div>
+</section>
+
+<section class="cart-section" style="padding: 60px 0;">
+    <div class="container">
+        {% if wishlist %}
+            <div class="cart-items">
+                {% for product in wishlist %}
+                    <div class="cart-item" style="display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid #eee;">
+                        
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm);">
+                            {% else %}
+                                <div style="width: 80px; height: 80px; background: #eee; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #999;">{% trans "صورة" %}</div>
+                            {% endif %}
+                            <div>
+                                <h3 style="margin-bottom: 5px;">
+                                    <a href="{{ product.get_absolute_url }}" style="color: var(--color-text); text-decoration: none;">{{ product.name }}</a>
+                                </h3>
+                                <p style="color: var(--color-primary); font-weight: bold;">{{ product.price }} {% trans "دج" %}</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <form action="{% url 'cart:cart_add' product.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">🛒 {% trans "أضف للسلة" %}</button>
+                            </form>
+                            
+                            <a href="{% url 'wishlist:remove_from_wishlist' product.id %}" style="color: #ff4757; text-decoration: none; padding: 8px; font-size: 1.2rem;" title="{% trans 'حذف من القائمة' %}">✖</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 50px 0;">
+                <p style="font-size: 1.2rem; color: var(--color-text-light); margin-bottom: 20px;">{% trans "قائمة الأمنيات الخاصة بك فارغة." %}</p>
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary">{% trans "تصفح المنتجات" %}</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
