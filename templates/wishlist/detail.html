@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}
-  {% trans "قائمة الأمنيات" %} | NATURALIA
+  {% trans "قائمة الأمنيات" %} | {{ store_settings.store_name|default:"NATURALIA" }}
 {% endblock %}
 
 {% block content %}

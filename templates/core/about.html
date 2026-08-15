@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}
-  {% trans "من نحن" %} | NATURALIA
+  {% trans "من نحن" %} | {{ store_settings.store_name|default:"NATURALIA" }}
 {% endblock %}
 
 {% block content %}

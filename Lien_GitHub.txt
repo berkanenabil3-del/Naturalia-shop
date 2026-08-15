@@ -1,0 +1,13 @@
+https://github.com/berkanenabil3-del/Naturalia-shop.git  
+
+
+Internal Database URL: postgresql://naturalia_db_user:nFpR0WmpoOBTIkjmnT9bhOdK8KxskM7P@dpg-d9vk2mjl550s73ankas0-a/naturalia_db
+External Database URL: postgresql://naturalia_db_user:nFpR0WmpoOBTIkjmnT9bhOdK8KxskM7P@dpg-d9vk2mjl550s73ankas0-a.frankfurt-postgres.render.com/naturalia_db
+
+Lien render    https://naturalia-shop.onrender.com
+
+Création du compte Administrateur
+Nom utilisateur : nabil_2026
+Mot de passe :  Nabil_naturalia_2026
+
+https://naturalia-shop.onrender.com/admin/

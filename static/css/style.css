@@ -381,9 +381,44 @@ ul {
     width: auto;
     object-fit: contain;
 }
+}
 .logo img {
     height: 50px !important;
 }
 .logo span {
     font-size: 1.8rem;
+}
+
+/* ==========================================================================
+   Mobile Responsiveness
+   ========================================================================== */
+@media (max-width: 900px) {
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .nav-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 15px;
+    }
+    
+    .search-form {
+        margin-right: 0;
+        width: 100%;
+        max-width: 300px;
+        justify-content: space-between;
+    }
+    
+    .search-form input {
+        width: 100%;
+    }
 }

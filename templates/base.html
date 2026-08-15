@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}NATURALIA | متجر الطبيعة{% endblock %}</title>
+    <title>{% block title %}{{ store_settings.store_name|default:"NATURALIA" }} | متجر الطبيعة{% endblock %}</title>
     {% load static i18n %}
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        :root {
+            {% if store_settings.primary_color %}
+            --color-primary: {{ store_settings.primary_color }};
+            {% endif %}
+            {% if store_settings.secondary_color %}
+            --color-secondary: {{ store_settings.secondary_color }};
+            {% endif %}
+        }
+    </style>
 </head>
 <body>
     <!-- Navbar -->
@@ -19,7 +29,7 @@
         <div class="container nav-content">
             <a href="{% url 'core:home' %}" class="logo">
                 <img src="{% static 'img/logo.png' %}" alt="Logo">
-                <span>NATURALIA</span>
+                <span>{{ store_settings.store_name|default:"NATURALIA" }}</span>
             </a>
             <ul class="nav-links">
                 <li><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a></li>
@@ -76,7 +86,7 @@
             
             <!-- Brand Column -->
             <div>
-                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 20px;">🌿 NATURALIA</h3>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; margin-bottom: 20px;">🌿 {{ store_settings.store_name|default:"NATURALIA" }}</h3>
                 <p style="opacity: 0.8; line-height: 1.8; margin-bottom: 20px;">{% trans "اكتشف الجمال المستوحى من الطبيعة. منتجاتنا العضوية 100% تعتني ببشرتك وشعرك بأمان وفعالية، لأن الجمال الحقيقي ينبع من الطبيعة." %}</p>
                 <!-- Social Icons -->
                 <div style="display: flex; gap: 15px;">
@@ -119,7 +129,7 @@
         </div>
         
         <div class="container" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; opacity: 0.7; font-size: 0.9rem;">
-            <p>&copy; 2026 NATURALIA. {% trans "جميع الحقوق محفوظة." %}</p>
+            <p>&copy; {% now "Y" %} {{ store_settings.store_name|default:"NATURALIA" }}. {% trans "جميع الحقوق محفوظة." %}</p>
         </div>
     </footer>
 </body>

@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}
-  {% trans "لوحة القيادة" %} | NATURALIA
+  {% trans "لوحة القيادة" %} | {{ store_settings.store_name|default:"NATURALIA" }}
 {% endblock %}
 
 {% block content %}

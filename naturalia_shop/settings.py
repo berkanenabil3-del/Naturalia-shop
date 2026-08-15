@@ -76,6 +76,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'cart.context_processors.cart',
                 'wishlist.context_processors.wishlist',
+                'core.context_processors.store_settings',
             ],
         },
     },

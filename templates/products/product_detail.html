@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block title %}{{ product.name }} | NATURALIA{% endblock %}
+{% block title %}{{ product.name }} | {{ store_settings.store_name|default:"NATURALIA" }}{% endblock %}
 
 {% block content %}
 <section class="product-detail-section">

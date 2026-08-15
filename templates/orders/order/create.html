@@ -2,7 +2,7 @@
 {% load i18n %}
 
 {% block title %}
-  {% trans "إتمام الطلب" %} | NATURALIA
+  {% trans "إتمام الطلب" %} | {{ store_settings.store_name|default:"NATURALIA" }}
 {% endblock %}
 
 {% block content %}
